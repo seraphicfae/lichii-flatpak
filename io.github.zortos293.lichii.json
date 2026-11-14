@@ -1,0 +1,88 @@
+{
+  "app-id": "io.github.zortos293.lichii",
+  "runtime": "org.kde.Platform",
+  "runtime-version": "6.12-beta",
+  "sdk": "org.kde.Sdk",
+  "command": "lichii-launcher",
+  "sdk-extensions": ["org.freedesktop.Sdk.Extension.llvm23"],
+  "finish-args": [
+    "--share=network",
+    "--share=ipc",
+    "--socket=wayland",
+    "--socket=fallback-x11",
+    "--socket=pulseaudio",
+    "--device=dri",
+    "--device=input",
+    "--device-if=all:!has-input-device",
+    "--filesystem=xdg-run/app/com.discordapp.Discord:create"
+  ],
+  "modules": [
+    {
+      "name": "lichii",
+      "buildsystem": "cmake-ninja",
+      "build-options": {
+        "build-args": ["--share=network"],
+        "append-path": "/usr/lib/sdk/llvm23/bin",
+        "prepend-ld-library-path": "/usr/lib/sdk/llvm23/lib",
+        "strip": true,
+        "no-debuginfo": true,
+        "arch": {
+          "x86_64": {
+            "cflags": "-march=x86-64-v3 -mtune=generic -O3 -pipe -fprofile-instr-use=/run/build/lichii/eglantine.profdata -Wno-backend-plugin -Wno-profile-instr-unprofiled -Wno-profile-instr-out-of-date",
+            "cxxflags": "-march=x86-64-v3 -mtune=generic -O3 -pipe -fprofile-instr-use=/run/build/lichii/eglantine.profdata -Wno-backend-plugin -Wno-profile-instr-unprofiled -Wno-profile-instr-out-of-date"
+          },
+          "aarch64": {
+            "cflags": "-march=armv8-a -mtune=generic -O3 -pipe -fprofile-instr-use=/run/build/lichii/eglantine.profdata -Wno-backend-plugin -Wno-profile-instr-unprofiled -Wno-profile-instr-out-of-date",
+            "cxxflags": "-march=armv8-a -mtune=generic -O3 -pipe -fprofile-instr-use=/run/build/lichii/eglantine.profdata -Wno-backend-plugin -Wno-profile-instr-unprofiled -Wno-profile-instr-out-of-date"
+          }
+        },
+        "env": {
+          "AR": "llvm-ar",
+          "CC": "clang",
+          "CXX": "clang++",
+          "RANLIB": "llvm-ranlib"
+        }
+      },
+      "builddir": true,
+      "config-opts": [
+        "-DBUILD_TESTING=OFF",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DNIGHTLY_BUILD=OFF",
+        "-DLICHII_ROOM_STANDALONE=OFF",
+        "-DLICHII_STATIC_BUILD=OFF",
+        "-DLICHII_CMD=OFF",
+        "-DLICHII_USE_BUNDLED_QT=OFF",
+        "-DLICHII_USE_BUNDLED_SIRIT=OFF",
+        "-DLICHII_USE_BUNDLED_FFMPEG=OFF",
+        "-DLICHII_USE_BUNDLED_OPENSSL=OFF",
+        "-DLICHII_USE_BUNDLED_SDL3=OFF",
+        "-Dzstd_FORCE_BUNDLED=OFF",
+        "-DVulkanHeaders_FORCE_BUNDLED=ON",
+        "-DLICHII_USE_QT_MULTIMEDIA=OFF",
+        "-DLICHII_USE_QT_WEB_ENGINE=OFF",
+        "-DENABLE_QT_TRANSLATION=ON",
+        "-DENABLE_UPDATE_CHECKER=OFF",
+        "-DUSE_DISCORD_PRESENCE=ON",
+        "-DENABLE_LTO=OFF",
+        "-DENABLE_CUBEB=OFF",
+        "-DLICHII_DISABLE_LLVM=ON"
+      ],
+      "post-install": [
+        "desktop-file-edit --set-key Exec --set-value lichii-launcher /app/share/applications/io.github.zortos293.lichii.desktop",
+        "install -Dm755 /run/build/lichii/lichii-launcher.sh /app/bin/lichii-launcher"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/zortos293/Lichii",
+          "commit": "6f97a5890f5a5cc3cad27186a3b8d75221ab5920",
+          "branch": "nx2"
+        },
+        {
+          "type": "file",
+          "path": "lichii-launcher.sh"
+        }
+      ]
+    }
+  ]
+}

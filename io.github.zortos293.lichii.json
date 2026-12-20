@@ -3,7 +3,7 @@
   "runtime": "org.kde.Platform",
   "runtime-version": "6.12-beta",
   "sdk": "org.kde.Sdk",
-  "command": "lichii-launcher",
+  "command": "lichii",
   "sdk-extensions": ["org.freedesktop.Sdk.Extension.llvm23"],
   "finish-args": [
     "--share=network",
@@ -51,35 +51,18 @@
         "-DLICHII_ROOM_STANDALONE=OFF",
         "-DLICHII_STATIC_BUILD=OFF",
         "-DLICHII_CMD=OFF",
-        "-DLICHII_USE_BUNDLED_QT=OFF",
-        "-DLICHII_USE_BUNDLED_SIRIT=OFF",
-        "-DLICHII_USE_BUNDLED_FFMPEG=OFF",
-        "-DLICHII_USE_BUNDLED_OPENSSL=OFF",
-        "-DLICHII_USE_BUNDLED_SDL3=OFF",
-        "-Dzstd_FORCE_BUNDLED=OFF",
         "-DVulkanHeaders_FORCE_BUNDLED=ON",
-        "-DLICHII_USE_QT_MULTIMEDIA=OFF",
-        "-DLICHII_USE_QT_WEB_ENGINE=OFF",
         "-DENABLE_QT_TRANSLATION=ON",
         "-DENABLE_UPDATE_CHECKER=OFF",
-        "-DUSE_DISCORD_PRESENCE=ON",
         "-DENABLE_LTO=OFF",
         "-DENABLE_CUBEB=OFF",
         "-DLICHII_DISABLE_LLVM=ON"
-      ],
-      "post-install": [
-        "desktop-file-edit --set-key Exec --set-value lichii-launcher /app/share/applications/io.github.zortos293.lichii.desktop",
-        "install -Dm755 /run/build/lichii/lichii-launcher.sh /app/bin/lichii-launcher"
       ],
       "sources": [
         {
           "type": "git",
           "url": "https://github.com/zortos293/Lichii",
           "branch": "nx2"
-        },
-        {
-          "type": "file",
-          "path": "lichii-launcher.sh"
         }
       ]
     }

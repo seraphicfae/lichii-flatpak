@@ -4,7 +4,6 @@
   "runtime-version": "6.12-beta",
   "sdk": "org.kde.Sdk",
   "command": "lichii",
-  "sdk-extensions": ["org.freedesktop.Sdk.Extension.llvm23"],
   "finish-args": [
     "--share=network",
     "--share=ipc",
@@ -19,50 +18,21 @@
   "modules": [
     {
       "name": "lichii",
-      "buildsystem": "cmake-ninja",
-      "build-options": {
-        "build-args": ["--share=network"],
-        "append-path": "/usr/lib/sdk/llvm23/bin",
-        "prepend-ld-library-path": "/usr/lib/sdk/llvm23/lib",
-        "strip": true,
-        "no-debuginfo": true,
-        "arch": {
-          "x86_64": {
-            "cflags": "-march=x86-64-v3 -mtune=generic -O3 -pipe -fprofile-instr-use=/run/build/lichii/eglantine.profdata -Wno-backend-plugin -Wno-profile-instr-unprofiled -Wno-profile-instr-out-of-date",
-            "cxxflags": "-march=x86-64-v3 -mtune=generic -O3 -pipe -fprofile-instr-use=/run/build/lichii/eglantine.profdata -Wno-backend-plugin -Wno-profile-instr-unprofiled -Wno-profile-instr-out-of-date"
-          },
-          "aarch64": {
-            "cflags": "-march=armv8-a -mtune=generic -O3 -pipe -fprofile-instr-use=/run/build/lichii/eglantine.profdata -Wno-backend-plugin -Wno-profile-instr-unprofiled -Wno-profile-instr-out-of-date",
-            "cxxflags": "-march=armv8-a -mtune=generic -O3 -pipe -fprofile-instr-use=/run/build/lichii/eglantine.profdata -Wno-backend-plugin -Wno-profile-instr-unprofiled -Wno-profile-instr-out-of-date"
-          }
-        },
-        "env": {
-          "AR": "llvm-ar",
-          "CC": "clang",
-          "CXX": "clang++",
-          "RANLIB": "llvm-ranlib"
-        }
-      },
-      "builddir": true,
-      "config-opts": [
-        "-DBUILD_TESTING=OFF",
-        "-DCMAKE_BUILD_TYPE=Release",
-        "-DNIGHTLY_BUILD=OFF",
-        "-DLICHII_ROOM_STANDALONE=OFF",
-        "-DLICHII_STATIC_BUILD=OFF",
-        "-DLICHII_CMD=OFF",
-        "-DVulkanHeaders_FORCE_BUNDLED=ON",
-        "-DENABLE_QT_TRANSLATION=ON",
-        "-DENABLE_UPDATE_CHECKER=OFF",
-        "-DENABLE_LTO=OFF",
-        "-DENABLE_CUBEB=OFF",
-        "-DLICHII_DISABLE_LLVM=ON"
+      "buildsystem": "simple",
+      "build-commands": [
+          "cp -r bin lib plugins share translations /app",
+          "install -Dm644 ${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo/"
       ],
       "sources": [
         {
-          "type": "git",
-          "url": "https://github.com/zortos293/Lichii",
-          "branch": "nx2"
+          "type": "archive",
+          "url": "https://github.com/zortos293/Lichii/releases/download/build-753/lichii-linux-x86_64-pgo.tar.gz",
+          "sha256": "28f7c4abc345f4c8ce989b64fe6af900497ce530d405fe5ea4803d69c46c66bf",
+          "strip-components": 2
+        },
+        {
+            "type": "file",
+            "path": "io.github.zortos293.lichii.metainfo.xml"
         }
       ]
     }
